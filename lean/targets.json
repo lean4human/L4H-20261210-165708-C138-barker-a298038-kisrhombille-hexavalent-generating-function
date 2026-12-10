@@ -24,6 +24,30 @@
           "value": "该生成函数确定六价顶点在各个距离层上的精确计数，并体现偶数距离与奇数距离下不同的增长率。"
         }
       },
+      "review": {
+        "boundary_cases": "Radius zero is included and its shell is the singleton root. Negative lattice coordinates and both face orientations are covered by the support templates.",
+        "correspondence": {
+          "conclusion": "The full integer formal generating series of the shell counts equals Barker’s fraction, or equivalently satisfies the displayed denominator-cleared identity.",
+          "correspondence": "The frozen definitions implement the graph, root and shell counts. The unit denominator and exact polynomial coefficients give coefficientwise equivalence to the displayed fraction.",
+          "definitions": "The six lattice tags encode vertices, the three edge directions and both face orientations. Comparable distinct supports give exactly simplex incidence.",
+          "hypotheses": "Use the dual 4.6.12 graph and a hexavalent face root. The chosen face is valid by lattice symmetry, and every radius is a nonnegative integer.",
+          "reviewer": "site-review-GTL0MjqMzm97b2pJV9NZBIIKyi3g89b98ZLxr4Ah70g",
+          "scope": "The obligation covers every radius about the hexavalent root. The recurrence with the known initial terms and the positive-radius parity formulations describe the same sequence.",
+          "source_statement": "OEIS A298038 NAME, OFFSET and the first FORMULA line in Barker’s dated 3 April 2020 conjecture block specify the face-root sequence and full generating function."
+        },
+        "dependencies": "The target uses Mathlib graph distance, set cardinality and integer power series. The separate citation proof uses KisrhombilleFaceCoordination.result at TrureTuring revision 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+        "domains": "The graph has carrier Fin 6 × ℤ × ℤ. Distance and shell cardinality are natural numbers, and the formal series has integer coefficients.",
+        "evidence": {
+          "audit_sha256": "59aff47fb05672ab025ff256a9e856d0d10d643ee944094943d2a93c0f770b1d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6505e786f812b39798f365d602468bbcd979698a8c18c00b00db4549d10a432"
+        },
+        "nonvacuity": "The root exists, the incidence graph is connected and locally finite, and every radius defines an actual finite shell of that graph.",
+        "preparer": "site-publication-b0f04d469fc830a7011fa4ff359ba514ec46e526",
+        "reviewer": "site-review-GTL0MjqMzm97b2pJV9NZBIIKyi3g89b98ZLxr4Ah70g",
+        "source_sha256": "7a1db632948e405c903655f68fd036ac7e56cb88550cdc4a99c7acb841c3b132",
+        "target_digest": "5193de6307c559b742d29a7392b4c41d36316bfe1040ebc90533079d8280b9c4"
+      },
       "source": {
         "authors": [
           "Colin Barker"
@@ -34,7 +58,7 @@
         "revision": "b0f04d469fc830a7011fa4ff359ba514ec46e526",
         "sha256": "7a1db632948e405c903655f68fd036ac7e56cb88550cdc4a99c7acb841c3b132"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5193de6307c559b742d29a7392b4c41d36316bfe1040ebc90533079d8280b9c4"
     }
   }
