@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both orientations of triangular faces and negative lattice coordinates are included.",
+      "clause": "simplex-vertices",
+      "conclusion": "The tagged simplices give the graph nodes of the kisrhombille tiling.",
+      "definitions": "The six tags represent one vertex, three edge directions, and two triangular face orientations.",
+      "dependencies": "The support definitions in Target lines 7–16 give the vertex sets realizing the tagged carrier.",
+      "hypotheses": "OEIS A298038 NAME fixes the dual 4.6.12 tiling, and the archive identifies its barycentric triangulation.",
+      "nonvacuity": "The carrier contains, for example, the lattice vertex and triangular face anchored at the origin.",
+      "quantifiers": "The graph carrier includes every tag at every pair of integer coordinates.",
+      "scope_and_credit": "This identifies the graph used by the hexavalent sequence. The source entry credits N. J. A. Sloane.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Translations by negative indices are included, and reversing any edge gives the same pair of endpoints.",
+      "clause": "coordinate-supports",
+      "conclusion": "Tags 1, 2 and 3 realize the directions (1,0), (0,1) and (-1,1), and tags 4 and 5 give the two faces.",
+      "definitions": "An edge has support at its two endpoints and a triangular face has support at its three vertices.",
+      "dependencies": "The coordinate supports use integer addition and Mathlib finite sets of lattice vertices.",
+      "hypotheses": "Two unit basis vectors at sixty degrees give three unoriented nearest-neighbor directions.",
+      "nonvacuity": "At the origin the edge and face templates already give actual distinct neighboring simplices.",
+      "quantifiers": "Each template is instantiated for every pair of integers and the corresponding simplex tag.",
+      "scope_and_credit": "The coordinates make explicit the barycentric subdivision described in the A298038 archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct equal-dimensional simplices have distinct supports of equal size and are nonadjacent.",
+      "clause": "incidence-adjacency",
+      "conclusion": "The target graph includes all incidences of distinct comparable simplices, including vertex to triangle.",
+      "definitions": "For these geometric simplices, one is a face of another exactly when their lattice vertex supports are included.",
+      "dependencies": "The adjacency uses the six support templates and Mathlib SimpleGraph with symmetry and looplessness.",
+      "hypotheses": "Distinctness removes self-incidences and the disjunction permits either containment direction.",
+      "nonvacuity": "A singleton support at the origin is incident to the canonical face that contains it.",
+      "quantifiers": "The condition applies to every pair of tagged simplices, with adjacency symmetric in the pair.",
+      "scope_and_credit": "This is the simplex-inclusion model specified in the A298038 archive, used for Barker’s face-root claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Translations cover faces of one orientation, and a half-turn takes the canonical triangle to the other orientation.",
+      "clause": "face-root",
+      "conclusion": "The chosen root yields the same coordination sequence as any hexavalent root of this tiling.",
+      "definitions": "Tag 4 at the origin has support (0,0), (1,0), (0,1) and represents the barycenter of that triangle.",
+      "dependencies": "The choice uses the support of tag 4 and preservation of adjacency under lattice translations and a half-turn.",
+      "hypotheses": "The root has degree six because it is incident to the three corners and three sides of its triangle.",
+      "nonvacuity": "The tagged origin triangle exists and realizes the six incidences required of the source root.",
+      "quantifiers": "A single face root suffices because the lattice symmetries act transitively on triangular faces.",
+      "scope_and_credit": "The A298038 NAME fixes the hexavalent root. Its edge-root and lattice-vertex-root cross-references concern separate sequences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius zero is the singleton root, so its count is one as in the first OEIS term.",
+      "clause": "shell-count",
+      "conclusion": "Each coefficient counts the finite sphere of the prescribed radius about the hexavalent root.",
+      "definitions": "The distance is Mathlib shortest-path distance from the fixed face. Set.ncard counts the nodes at that exact distance.",
+      "dependencies": "This uses the root and graph definitions, SimpleGraph.dist and Set.ncard. Upstream lines 848–851 and 931–935 document finiteness and the zero shell.",
+      "hypotheses": "The graph is connected through the lattice-vertex and edge-midpoint paths, and every simplex touches that connected part.",
+      "nonvacuity": "A finite degree bound of twelve gives finite balls and shells. The fixed upstream shell_finite records this finiteness.",
+      "quantifiers": "The nonnegative integer radius is modeled by ℕ, and every degree receives a shell coefficient.",
+      "scope_and_credit": "OEIS NAME and OFFSET specify the coordination sequence. Barker’s generating function concerns every shell of this sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero coefficient of the product is a(0), which agrees with the source numerator’s constant coefficient one.",
+      "clause": "formal-series-denominator",
+      "conclusion": "Multiplying the source identity by the unit denominator gives the series equality in the target, with equivalence in both directions.",
+      "definitions": "The coefficient ring is ℤ and X is the formal indeterminate in PowerSeries ℤ.",
+      "dependencies": "The correspondence uses the unit criterion for integer formal power series and the natural-to-integer cast of counts.",
+      "hypotheses": "The product (1−x)²(1+x)² equals (1−x²)² and has constant coefficient one, so it is a unit.",
+      "nonvacuity": "The source fraction has a well-defined expansion as an integer formal series via the inverse of the denominator.",
+      "quantifiers": "PowerSeries.mk assigns the cast of the natural shell count to every degree, beginning at zero.",
+      "scope_and_credit": "This is the formal reading of Barker’s rational generating function in the A298038 FORMULA block.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is one and the equality also constrains every coefficient above degree four.",
+      "clause": "generating-function-identity",
+      "conclusion": "The proposition asserts Barker’s equality in the positive direction after clearing the denominator (1−X²)².",
+      "definitions": "The series uses the face-root distance shell counts and the numerator is the polynomial with coefficients 1, 6, 22, 6, 1.",
+      "dependencies": "The target equality uses Mathlib power series. The fixed TrureTuring result has the same equality after unfolding the copied definitions.",
+      "hypotheses": "The graph, root and radius convention are given by the frozen definitions, with the denominator interpreted as a unit.",
+      "nonvacuity": "The graph fixes a concrete count function, so the target tests the coefficients of that specific coordination sequence.",
+      "quantifiers": "Equality in PowerSeries ℤ fixes every coefficient in degrees zero through infinity.",
+      "scope_and_credit": "Colin Barker proposed the generating function on 3 April 2020. TrureTuring later recorded the full Lean proof for this root.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6505e786f812b39798f365d602468bbcd979698a8c18c00b00db4549d10a432",
+  "repository": "lean4human/L4H-20261210-165708-C138-barker-a298038-kisrhombille-hexavalent-generating-function",
+  "reviewer_operation": "site-review-GTL0MjqMzm97b2pJV9NZBIIKyi3g89b98ZLxr4Ah70g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen graph and root encode the dual 4.6.12 hexavalent sequence identified by OEIS A298038. The clauses cover its node types, coordinate supports, incidence, face root, exact distance counts, radius zero, formal-series normalization and Barker’s complete rational identity. The same entry’s recurrence with the listed initial terms and its parity formulas restate that sequence. The separately cited A298040 uses an edge root and has a distinct claim.",
+  "source_digest": "7a1db632948e405c903655f68fd036ac7e56cb88550cdc4a99c7acb841c3b132",
+  "target_id": "proposition"
+}
