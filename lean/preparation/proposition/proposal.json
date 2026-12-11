@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be the graph of the kisrhombille tiling, the dual of the $4.6.12$ tiling. Its nodes correspond to the vertices, edges, and triangular faces of the triangular lattice.",
+      "id": "simplex-vertices",
+      "lean_fragment": "private abbrev A298038Simplex := Fin 6 × ℤ × ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use integer coordinates in a lattice basis of two unit vectors forming a $60^\\circ$ angle. The allowed edge directions are represented by $(1,0)$, $(0,1)$ and $(-1,1)$.",
+      "id": "coordinate-supports",
+      "lean_fragment": "private def a298038Support (s : A298038Simplex) : Finset (ℤ × ℤ) :=\n  let i := s.2.1\n  let j := s.2.2\n  match s.1 with\n  | 0 => {(i, j)}\n  | 1 => {(i, j), (i + 1, j)}\n  | 2 => {(i, j), (i, j + 1)}\n  | 3 => {(i + 1, j), (i, j + 1)}\n  | 4 => {(i, j), (i + 1, j), (i, j + 1)}\n  | 5 => {(i + 1, j), (i, j + 1), (i + 1, j + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two distinct nodes are adjacent when one of the corresponding simplices is a face of the other. This includes incidence between a lattice vertex and a triangular face.",
+      "id": "incidence-adjacency",
+      "lean_fragment": "Adj s t := s ≠ t ∧ (a298038Support s ⊆ a298038Support t ∨ a298038Support t ⊆ a298038Support s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a hexavalent node $r$, corresponding to the barycenter of a triangular face.",
+      "id": "face-root",
+      "lean_fragment": "private def a298038Root : A298038Simplex := (4, 0, 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, let $a(n)$ count the nodes whose shortest-path distance from $r$ is exactly $n$.",
+      "id": "shell-count",
+      "lean_fragment": "private noncomputable def a298038Distance (s : A298038Simplex) : ℕ :=\n  a298038Graph.dist a298038Root s\n\nprivate noncomputable def a298038Count (n : ℕ) : ℕ :=\n  Set.ncard {s : A298038Simplex | a298038Distance s = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum starts at $n=0$, with $a(0)=1$. It is an identity in $\\mathbb{Z}[[x]]$. The denominator is $(1-x^2)^2$, which has constant term $1$, so the identity is equivalent to the one obtained by multiplying through by that denominator.",
+      "id": "formal-series-denominator",
+      "lean_fragment": "  (1 - (PowerSeries.X : PowerSeries ℤ) ^ 2) ^ 2 *\n      (PowerSeries.mk fun n => (a298038Count n : ℤ)) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{n\\ge 0} a(n)x^n = \\frac{1+6x+22x^2+6x^3+x^4}{(1-x)^2(1+x)^2}$$",
+      "id": "generating-function-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (1 - (PowerSeries.X : PowerSeries ℤ) ^ 2) ^ 2 *\n      (PowerSeries.mk fun n => (a298038Count n : ℤ)) =\n    1 + 6 * PowerSeries.X + 22 * PowerSeries.X ^ 2 + 6 * PowerSeries.X ^ 3 + PowerSeries.X ^ 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b0f04d469fc830a7011fa4ff359ba514ec46e526",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target models the triangular lattice’s barycentric subdivision and expresses Barker’s full generating function, including its radius-zero coefficient.",
+      "credit": "N. J. A. Sloane entered OEIS A298038 in 2018. Colin Barker proposed the generating function on 3 April 2020. The fixed TrureTuring declaration supplies the later Lean proof.",
+      "motivation": "The coordination sequence measures the exact growth of distance shells about a hexavalent node of the kisrhombille tiling.",
+      "statement": "Let $G$ be the graph of the kisrhombille tiling, the dual of the $4.6.12$ tiling. Its nodes correspond to the vertices, edges, and triangular faces of the triangular lattice. Two distinct nodes are adjacent when one of the corresponding simplices is a face of the other. This includes incidence between a lattice vertex and a triangular face. Fix a hexavalent node $r$, corresponding to the barycenter of a triangular face. For every integer $n\\ge 0$, let $a(n)$ count the nodes whose shortest-path distance from $r$ is exactly $n$. Barker proposed the following identity for the ordinary generating function.\n\n$$\\sum_{n\\ge 0} a(n)x^n = \\frac{1+6x+22x^2+6x^3+x^4}{(1-x)^2(1+x)^2}$$",
+      "title": "Barker’s generating-function conjecture for the hexavalent kisrhombille coordination sequence"
+    },
+    "zh": {
+      "contribution": "Lean 目标以三角格的重心细分建立关联图，陈述 Barker 的完整生成函数恒等式，并包含半径零对应的常数项。",
+      "credit": "N. J. A. Sloane 于 2018 年录入 OEIS A298038。Colin Barker 于 2020 年 4 月 3 日提出生成函数猜想。固定版本的 TrureTuring 声明给出后续 Lean 证明。",
+      "motivation": "配位序列记录 kisrhombille 镶嵌中距一个六价顶点恰为给定半径的顶点数，刻画各距离层的增长。",
+      "statement": "令 $G$ 为 kisrhombille 镶嵌的顶点与边组成的图。该镶嵌是 $4.6.12$ 镶嵌的对偶。$G$ 的顶点对应于三角格的顶点、边和三角形面。两个不同的顶点相邻，当且仅当其中一个所对应的单形是另一个所对应单形的面。其中也包括三角格顶点与三角形面的关联。固定一个六价顶点 $r$，即一个三角形面的重心。对每个整数 $n\\ge 0$，令 $a(n)$ 为到 $r$ 的最短路距离恰为 $n$ 的顶点数。Barker 提出了如下普通生成函数恒等式。\n\n$$\\sum_{n\\ge 0} a(n)x^n = \\frac{1+6x+22x^2+6x^3+x^4}{(1-x)^2(1+x)^2}$$",
+      "title": "Barker 关于三角格重心细分六价顶点配位序列的生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165708-C138-barker-a298038-kisrhombille-hexavalent-generating-function",
+  "review_scope": {
+    "boundary_cases": "Radius zero is included and its shell is the singleton root. Negative lattice coordinates and both face orientations are covered by the support templates.",
+    "correspondence": {
+      "conclusion": "The full integer formal generating series of the shell counts equals Barker’s fraction, or equivalently satisfies the displayed denominator-cleared identity.",
+      "correspondence": "The frozen definitions implement the graph, root and shell counts. The unit denominator and exact polynomial coefficients give coefficientwise equivalence to the displayed fraction.",
+      "definitions": "The six lattice tags encode vertices, the three edge directions and both face orientations. Comparable distinct supports give exactly simplex incidence.",
+      "hypotheses": "Use the dual 4.6.12 graph and a hexavalent face root. The chosen face is valid by lattice symmetry, and every radius is a nonnegative integer.",
+      "reviewer": "site-review-GTL0MjqMzm97b2pJV9NZBIIKyi3g89b98ZLxr4Ah70g",
+      "scope": "The obligation covers every radius about the hexavalent root. The recurrence with the known initial terms and the positive-radius parity formulations describe the same sequence.",
+      "source_statement": "OEIS A298038 NAME, OFFSET and the first FORMULA line in Barker’s dated 3 April 2020 conjecture block specify the face-root sequence and full generating function."
+    },
+    "dependencies": "The target uses Mathlib graph distance, set cardinality and integer power series. The separate citation proof uses KisrhombilleFaceCoordination.result at TrureTuring revision 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "domains": "The graph has carrier Fin 6 × ℤ × ℤ. Distance and shell cardinality are natural numbers, and the formal series has integer coefficients.",
+    "nonvacuity": "The root exists, the incidence graph is connected and locally finite, and every radius defines an actual finite shell of that graph.",
+    "preparer": "site-publication-b0f04d469fc830a7011fa4ff359ba514ec46e526",
+    "reviewer": "site-review-GTL0MjqMzm97b2pJV9NZBIIKyi3g89b98ZLxr4Ah70g",
+    "source_sha256": "7a1db632948e405c903655f68fd036ac7e56cb88550cdc4a99c7acb841c3b132",
+    "target_digest": "5193de6307c559b742d29a7392b4c41d36316bfe1040ebc90533079d8280b9c4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker"
+    ],
+    "locator": "OEIS A298038, revision 45. NAME identifies the hexavalent root and OFFSET starts at zero. FORMULA, the first line (“G.f.”) in the conjecture block by Colin Barker dated 3 April 2020.",
+    "path": "README.md",
+    "prior_credit": "N. J. A. Sloane entered the sequence in 2018. Colin Barker proposed the generating function in 2020. The cited Trureturing theorem proves the full identity for the hexavalent face root and all radii.",
+    "revision": "b0f04d469fc830a7011fa4ff359ba514ec46e526",
+    "sha256": "7a1db632948e405c903655f68fd036ac7e56cb88550cdc4a99c7acb841c3b132"
+  },
+  "source_digest": "7a1db632948e405c903655f68fd036ac7e56cb88550cdc4a99c7acb841c3b132",
+  "sources": {
+    "README.md": {
+      "sha256": "7a1db632948e405c903655f68fd036ac7e56cb88550cdc4a99c7acb841c3b132"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The six tags represent a vertex, three edge directions, and two face orientations. -/\nprivate abbrev A298038Simplex := Fin 6 × ℤ × ℤ\n\n/-- The lattice vertices of the simplex with coordinates (i,j). -/\nprivate def a298038Support (s : A298038Simplex) : Finset (ℤ × ℤ) :=\n  let i := s.2.1\n  let j := s.2.2\n  match s.1 with\n  | 0 => {(i, j)}\n  | 1 => {(i, j), (i + 1, j)}\n  | 2 => {(i, j), (i, j + 1)}\n  | 3 => {(i + 1, j), (i, j + 1)}\n  | 4 => {(i, j), (i + 1, j), (i, j + 1)}\n  | 5 => {(i + 1, j), (i, j + 1), (i + 1, j + 1)}\n\n/-- Edges are the incidences between distinct simplices. -/\nprivate def a298038Graph : SimpleGraph A298038Simplex where\n  Adj s t := s ≠ t ∧ (a298038Support s ⊆ a298038Support t ∨ a298038Support t ⊆ a298038Support s)\n  symm := ⟨fun _ _ h => ⟨h.1.symm, h.2.symm⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\nprivate def a298038Root : A298038Simplex := (4, 0, 0)\n\nprivate noncomputable def a298038Distance (s : A298038Simplex) : ℕ :=\n  a298038Graph.dist a298038Root s\n\nprivate noncomputable def a298038Count (n : ℕ) : ℕ :=\n  Set.ncard {s : A298038Simplex | a298038Distance s = n}\n\n/-- Barker's identity in all degrees, with the denominator multiplied through. -/\ndef wishpool_target_prop : Prop :=\n  (1 - (PowerSeries.X : PowerSeries ℤ) ^ 2) ^ 2 *\n      (PowerSeries.mk fun n => (a298038Count n : ℤ)) =\n    1 + 6 * PowerSeries.X + 22 * PowerSeries.X ^ 2 + 6 * PowerSeries.X ^ 3 + PowerSeries.X ^ 4\n",
+    "state": "preparing",
+    "target_digest": "5193de6307c559b742d29a7392b4c41d36316bfe1040ebc90533079d8280b9c4"
+  },
+  "target_id": "proposition"
+}
